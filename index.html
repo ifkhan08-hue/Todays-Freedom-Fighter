@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,10 +7,8 @@
 <meta name="theme-color" content="#0b0f1a" />
 <title>Todays Freedom Fighters</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>">
+
 <style>
-/* =========================================================
-   THEME TOKENS
-   ========================================================= */
 :root{
   --bg:#f7f7fb; --surface:#ffffff; --surface-2:#f1f3fb;
   --text:#101322; --muted:#5b6279; --line:#e5e7f0;
@@ -30,7 +29,7 @@ body{
   background:var(--bg); color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
   min-height:100vh; line-height:1.55;
-  transition:background .3s, color .3s;
+  transition:background .3s,color .3s;
 }
 img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -38,446 +37,429 @@ input{font-family:inherit}
 .hidden{display:none!important}
 .container{max-width:1180px;margin:0 auto;padding:0 18px}
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+/* HEADER */
 header.site-header{
-  position:sticky; top:0; z-index:50;
-  background:color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .header-inner{
-  display:flex; align-items:center; gap:14px;
-  padding:12px 18px; max-width:1180px; margin:0 auto;
+  display:flex;align-items:center;gap:14px;
+  padding:12px 18px;max-width:1180px;margin:0 auto;
   flex-wrap:wrap;
 }
-.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand .logo{
-  width:42px; height:42px; border-radius:12px; flex:0 0 auto;
+  width:42px;height:42px;border-radius:12px;flex:0 0 auto;
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  display:grid; place-items:center; color:#fff; font-size:22px;
+  display:grid;place-items:center;color:#fff;font-size:22px;
   box-shadow:0 6px 18px rgba(193,18,31,.35);
 }
-.brand .name{font-weight:800; font-size:16px; letter-spacing:.3px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.brand .name small{display:block; font-weight:500; font-size:11px; color:var(--muted); letter-spacing:.5px}
-
-.search-wrap{
-  flex:1 1 220px; min-width:180px; position:relative;
+.brand .name{
+  font-weight:800;font-size:16px;letter-spacing:.3px;
+  line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
+.brand .name small{
+  display:block;font-weight:500;font-size:11px;
+  color:var(--muted);letter-spacing:.5px
+}
+.search-wrap{flex:1 1 220px;min-width:180px;position:relative}
 .search-wrap input{
-  width:100%; padding:11px 40px 11px 40px;
-  border:1px solid var(--line); border-radius:12px;
-  background:var(--surface-2); color:var(--text); font-size:14px;
-  outline:none; transition:.2s;
+  width:100%;padding:11px 40px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--surface-2);color:var(--text);font-size:14px;
+  outline:none;transition:.2s;
 }
-.search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(193,18,31,.14)}
-.search-wrap .s-icon{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px}
+.search-wrap input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(193,18,31,.14)
+}
+.search-wrap .s-icon{
+  position:absolute;left:13px;top:50%;
+  transform:translateY(-50%);color:var(--muted);font-size:15px
+}
 .search-wrap .s-clear{
-  position:absolute; right:8px; top:50%; transform:translateY(-50%);
-  width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
-  color:var(--muted); font-size:15px; display:none;
+  position:absolute;right:8px;top:50%;
+  transform:translateY(-50%);width:26px;height:26px;
+  border-radius:50%;display:none;place-items:center;
+  color:var(--muted);font-size:15px;
 }
 .search-wrap.has-value .s-clear{display:grid}
-
 .icon-btn{
-  width:42px; height:42px; border-radius:12px;
-  background:var(--surface-2); border:1px solid var(--line);
-  display:grid; place-items:center; font-size:18px; transition:.2s; flex:0 0 auto;
+  width:42px;height:42px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:18px;transition:.2s;
+  flex:0 0 auto;
 }
 .icon-btn:hover{background:var(--line)}
-
 @media(max-width:640px){
-  .header-inner{padding:10px 14px; gap:10px}
+  .header-inner{padding:10px 14px;gap:10px}
   .brand .name{font-size:14px}
   .brand .name small{font-size:10px}
-  .search-wrap{order:3; flex-basis:100%}
-} 
-/* =========================================================
-   HERO / TOP STRIP
-   ========================================================= */
-.hero{
-  padding:34px 0 10px; text-align:center;
-}
-.hero h1{
-  font-size:clamp(22px, 4vw, 34px); margin:0 0 8px; letter-spacing:.2px;
-}
-.hero h1 .accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted); margin:0 auto; max-width:640px; font-size:14px}
-.hero .tribute{
-  display:inline-flex; align-items:center; gap:8px; margin-top:14px;
-  padding:6px 14px; border-radius:999px; font-size:12px; font-weight:600;
-  background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
+  .search-wrap{order:3;flex-basis:100%}
 }
 
-/* =========================================================
-   SORT / STATS BAR
-   ========================================================= */
+/* HERO */
+.hero{padding:34px 0 10px;text-align:center}
+.hero h1{
+  font-size:clamp(22px,4vw,34px);
+  margin:0 0 8px;letter-spacing:.2px
+}
+.hero h1 .accent{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);margin:0 auto;max-width:640px;font-size:14px}
+.hero .tribute{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:14px;padding:6px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--muted);
+}
+
+/* TOOLBAR */
 .toolbar{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px; margin:24px 0 16px; flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:24px 0 16px;flex-wrap:wrap;
 }
-.toolbar .count{
-  font-size:13px; color:var(--muted);
-}
+.toolbar .count{font-size:13px;color:var(--muted)}
 .toolbar .count b{color:var(--text)}
 .toolbar .rank-pill{
-  display:inline-flex; align-items:center; gap:7px;
-  padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700;
-  background:linear-gradient(135deg, rgba(224,168,0,.18), rgba(224,168,0,.06));
-  border:1px solid rgba(224,168,0,.4); color:var(--gold);
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;
+  background:linear-gradient(135deg,rgba(224,168,0,.18),rgba(224,168,0,.06));
+  border:1px solid rgba(224,168,0,.4);color:var(--gold);
 }
 
-/* =========================================================
-   POSTS GRID
-   ========================================================= */
+/* POSTS */
 .posts-grid{
-  display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
-  gap:20px; padding-bottom:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:20px;padding-bottom:60px;
 }
-@media(max-width:480px){ .posts-grid{grid-template-columns:1fr; gap:16px} }
-
+@media(max-width:480px){
+  .posts-grid{grid-template-columns:1fr;gap:16px}
+}
 .post-card{
-  background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--radius); overflow:hidden;
-  box-shadow:var(--shadow); display:flex; flex-direction:column;
-  transition:transform .25s, border-color .25s;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s,border-color .25s;position:relative;
   animation:fadeUp .5s ease both;
-  position:relative;
 }
-.post-card:hover{transform:translateY(-3px); border-color:color-mix(in srgb,var(--accent) 40%, var(--line))}
-@keyframes fadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
-
-/* Rank badge for #1/#2/#3 */
+.post-card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--accent) 40%,var(--line))
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
 .post-card .rank{
-  position:absolute; top:12px; left:12px; z-index:2;
-  display:inline-flex; align-items:center; gap:6px;
-  padding:6px 11px; border-radius:999px;
-  font-size:11.5px; font-weight:800; letter-spacing:.4px;
-  color:#fff; text-transform:uppercase;
-  background:rgba(0,0,0,.62); backdrop-filter:blur(6px);
+  position:absolute;top:12px;left:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:999px;font-size:11.5px;
+  font-weight:800;letter-spacing:.4px;color:#fff;
+  text-transform:uppercase;background:rgba(0,0,0,.62);
+  backdrop-filter:blur(6px);
 }
 .post-card.rank-1 .rank{background:linear-gradient(135deg,#e0a800,#b8860b)}
 .post-card.rank-2 .rank{background:linear-gradient(135deg,#9aa3c0,#6b7391)}
 .post-card.rank-3 .rank{background:linear-gradient(135deg,#cd7f32,#8b5a2b)}
-
 .post-img-wrap{
-  position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--surface-2);
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:var(--surface-2);
 }
 .post-img-wrap img{
-  width:100%; height:100%; object-fit:cover;
-  transition:transform .5s ease;
+  width:100%;height:100%;object-fit:cover;transition:transform .5s ease
 }
 .post-card:hover .post-img-wrap img{transform:scale(1.05)}
 .post-img-wrap .no-img{
-  width:100%; height:100%; display:grid; place-items:center;
-  color:var(--muted); font-size:13px;
+  width:100%;height:100%;display:grid;place-items:center;
+  color:var(--muted);font-size:13px
 }
-
-.post-body{padding:16px 16px 14px; display:flex; flex-direction:column; gap:10px; flex:1}
-.post-title{font-size:17px; margin:0; line-height:1.35; letter-spacing:.1px}
-.post-desc{font-size:13.5px; color:var(--muted); margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.post-body{
+  padding:16px 16px 14px;display:flex;flex-direction:column;
+  gap:10px;flex:1
+}
+.post-title{font-size:17px;margin:0;line-height:1.35;letter-spacing:.1px}
+.post-desc{
+  font-size:13.5px;color:var(--muted);margin:0;
+  display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden
+}
 .post-desc.expanded{-webkit-line-clamp:unset}
-
-.post-parichay-wrap{
-  border-top:1px dashed var(--line); padding-top:10px;
-}
+.post-parichay-wrap{border-top:1px dashed var(--line);padding-top:10px}
 .post-parichay-label{
-  font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase;
-  color:var(--accent); margin-bottom:6px;
+  font-size:11px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px
 }
 .post-parichay{
-  font-size:14px; line-height:1.7; margin:0; white-space:pre-wrap;
-  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
-  color:var(--text);
+  font-size:14px;line-height:1.7;margin:0;white-space:pre-wrap;
+  display:-webkit-box;-webkit-line-clamp:4;
+  -webkit-box-orient:vertical;overflow:hidden;color:var(--text)
 }
 .post-parichay.expanded{-webkit-line-clamp:unset}
 .readmore{
-  align-self:flex-start; margin-top:4px;
-  font-size:12.5px; font-weight:700; color:var(--accent);
-  padding:4px 0;
+  align-self:flex-start;margin-top:4px;font-size:12.5px;
+  font-weight:700;color:var(--accent);padding:4px 0
 }
 .readmore:hover{text-decoration:underline}
-
-.tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:2px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .tag{
-  padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:600;
-  background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
+  padding:4px 10px;border-radius:999px;font-size:11.5px;
+  font-weight:600;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--muted)
 }
-.tag b{color:var(--text); font-weight:700}
-
+.tag b{color:var(--text);font-weight:700}
 .post-footer{
-  margin-top:auto; padding-top:12px; border-top:1px solid var(--line);
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px
 }
 .like-btn{
-  display:inline-flex; align-items:center; gap:8px;
-  padding:9px 14px; border-radius:11px;
-  background:var(--surface-2); border:1px solid var(--line);
-  font-size:13px; font-weight:700; color:var(--text);
-  transition:.2s;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 14px;border-radius:11px;background:var(--surface-2);
+  border:1px solid var(--line);font-size:13px;font-weight:700;
+  color:var(--text);transition:.2s
 }
-.like-btn:hover{background:color-mix(in srgb,var(--accent) 10%, var(--surface-2)); border-color:color-mix(in srgb,var(--accent) 40%, var(--line))}
+.like-btn:hover{
+  background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));
+  border-color:color-mix(in srgb,var(--accent) 40%,var(--line))
+}
 .like-btn.liked{
-  background:linear-gradient(135deg, rgba(255,59,70,.16), rgba(255,59,70,.06));
-  border-color:rgba(255,59,70,.5); color:var(--accent);
+  background:linear-gradient(135deg,rgba(255,59,70,.16),rgba(255,59,70,.06));
+  border-color:rgba(255,59,70,.5);color:var(--accent)
 }
-.like-btn .heart{font-size:16px; transition:transform .2s}
+.like-btn .heart{font-size:16px;transition:transform .2s}
 .like-btn.liked .heart{animation:pop .35s ease}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
-.like-btn:disabled{opacity:.6; cursor:wait}
-.post-date{font-size:12px; color:var(--muted)} 
-/* =========================================================
-   STATES
-   ========================================================= */
-.empty-state, .error-state{
-  grid-column:1/-1; text-align:center;
-  padding:64px 20px; border-radius:var(--radius);
-  border:1px dashed var(--line); background:var(--surface);
+@keyframes pop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.4)}
+  100%{transform:scale(1)}
 }
-.empty-state .emoji, .error-state .emoji{font-size:44px; margin-bottom:10px}
-.empty-state h3, .error-state h3{margin:0 0 6px; font-size:17px}
-.empty-state p, .error-state p{margin:0; color:var(--muted); font-size:13.5px; max-width:420px; margin-inline:auto}
+.like-btn:disabled{opacity:.6;cursor:wait}
+.post-date{font-size:12px;color:var(--muted)}
+
+/* EMPTY AND ERROR */
+.empty-state,.error-state{
+  grid-column:1/-1;text-align:center;padding:64px 20px;
+  border-radius:var(--radius);border:1px dashed var(--line);
+  background:var(--surface)
+}
+.empty-state .emoji,.error-state .emoji{font-size:44px;margin-bottom:10px}
+.empty-state h3,.error-state h3{margin:0 0 6px;font-size:17px}
+.empty-state p,.error-state p{
+  margin:0;color:var(--muted);font-size:13.5px;
+  max-width:420px;margin-inline:auto
+}
 .error-state{border-color:rgba(220,38,38,.4)}
 .error-state .btn-retry{
-  margin-top:16px; padding:10px 18px; border-radius:11px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;
-  font-weight:700; font-size:13px;
+  margin-top:16px;padding:10px 18px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-weight:700;font-size:13px
 }
 
-/* Skeleton */
-.skeleton{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; animation:pulse 1.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-.skeleton .sk-img{aspect-ratio:16/10; background:var(--surface-2)}
-.skeleton .sk-body{padding:16px; display:flex; flex-direction:column; gap:10px}
-.skeleton .sk-line{height:12px; border-radius:6px; background:var(--surface-2)}
-.skeleton .sk-line.w70{width:70%}
-.skeleton .sk-line.w90{width:90%}
-.skeleton .sk-line.w50{width:50%}
-
-/* =========================================================
-   TOASTS
-   ========================================================= */
-#toasts{position:fixed; top:14px; right:14px; z-index:200; display:flex; flex-direction:column; gap:9px; max-width:340px}
+/* TOASTS */
+#toasts{
+  position:fixed;top:14px;right:14px;z-index:200;
+  display:flex;flex-direction:column;gap:9px;max-width:340px
+}
 .toast{
-  padding:12px 15px; border-radius:11px; font-size:13px; font-weight:600;
-  background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
-  animation:slideIn .28s ease;
+  padding:12px 15px;border-radius:11px;font-size:13px;
+  font-weight:600;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  animation:slideIn .28s ease
 }
 .toast.ok{border-left:4px solid var(--ok)}
 .toast.err{border-left:4px solid var(--err)}
 .toast.info{border-left:4px solid var(--accent)}
-@keyframes slideIn{from{opacity:0; transform:translateX(30px)}to{opacity:1; transform:none}}
-
-/* Loading screen */
-#bootLoader{
-  position:fixed; inset:0; z-index:900; background:var(--bg);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
-  transition:opacity .4s; color:var(--muted); font-size:13px;
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(30px)}
+  to{opacity:1;transform:none}
 }
-#bootLoader.hide{opacity:0; pointer-events:none}
-.spinner{
-  width:38px; height:38px; border-radius:50%;
-  border:3px solid color-mix(in srgb,var(--accent) 30%, transparent);
-  border-top-color:var(--accent);
-  animation:spin .8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
 footer.site-footer{
   border-top:1px solid var(--line);
-  padding:26px 18px; text-align:center; color:var(--muted); font-size:12.5px;
+  padding:26px 18px;text-align:center;
+  color:var(--muted);font-size:12.5px
 }
 footer.site-footer b{color:var(--text)}
 </style>
 </head>
+
 <body>
 
-<!-- BOOT LOADER -->
-<div id="bootLoader">
-  <div class="spinner"></div>
-  <div>लोड हो रहा है… / Loading…</div>
-</div>
-
-<!-- HEADER -->
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
       <div class="logo">🇮🇳</div>
       <div class="name">
-        <small>Todays FREEDOM FIGHTERS</small>
+        हमारे क्रांतिकारी
+        <small>OUR FREEDOM FIGHTERS</small>
       </div>
     </div>
 
     <div class="search-wrap" id="searchWrap">
       <span class="s-icon">🔍</span>
-      <input type="search" id="searchInput" placeholder="खोजें: नाम, विवरण, जीवन परिचय…" autocomplete="off"/>
-      <button class="s-clear" id="searchClear" aria-label="Clear search">×</button>
+      <input type="search" id="searchInput"
+        placeholder="खोजें: नाम, विवरण, जीवन परिचय…"
+        autocomplete="off"/>
+      <button class="s-clear" id="searchClear"
+        aria-label="Clear search">×</button>
     </div>
 
-    <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    <button class="icon-btn" id="themeToggle"
+      title="Toggle theme" aria-label="Toggle theme">🌙</button>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <h1>Todays <span class="accent">Fredom Fighter</span></h1>
-    <p>उनदेश की पहचान, समाज की आवाज़ और बदलाव की मिसाल बनने वाली हस्तियों की प्रेरक कहानियाँ।"</p>
-    <div class="tribute"<
-    </div>
+    <h1>हमारे <span class="accent">क्रांतिकारी</span></h1>
+    <p>देश की पहचान, समाज की आवाज़ और बदलाव की मिसाल बनने वाली हस्तियों की प्रेरक कहानियाँ।</p>
+    <div class="tribute">🇮🇳 प्रेरक व्यक्तित्वों की कहानियाँ</div>
   </section>
 
   <div class="toolbar">
-    <div class="count" id="countText">—</div>
+    <div class="count" id="countText">पोस्ट उपलब्ध हैं</div>
     <div class="rank-pill" id="rankPill">🏆 सर्वाधिक पसंदीदा सबसे ऊपर</div>
   </div>
 
-  <div class="posts-grid" id="postsGrid">
-    <!-- Skeletons injected by JS -->
-  </div>
+  <div class="posts-grid" id="postsGrid"></div>
 </main>
 
 <footer class="site-footer">
-  <b>Todays fredom Fighter</b> · Built with ❤️ to honour todays freedom fighters.
+  <b>हमारे क्रांतिकारी</b> · समाज और देश के समकालीन व्यक्तित्वों की कहानियाँ।
 </footer>
 
 <div id="toasts"></div>
-<!-- ============================================================
-     FIREBASE SDK (compat build)
-     ============================================================ -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-/* ============================================================
-   ⚠️ REPLACE WITH YOUR REAL FIREBASE CONFIG
-   (Same project used by the Admin Panel)
-   ============================================================ */
-const firebaseConfig ={
-  apiKey: "AIzaSyDxyZZI7my8brvDWo6Lk_6eRRjxUR1G1ZM",
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyDxyZZI7my8brvDWoL6k_6eRRjxUR1G1ZM",
   authDomain: "our-freedom-fighter.firebaseapp.com",
   projectId: "our-freedom-fighter",
   storageBucket: "our-freedom-fighter.firebasestorage.app",
   messagingSenderId: "763116755662",
   appId: "1:763116755662:web:f3c3321376b81c65d70e9f"
 };
-
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db   = firebase.firestore();
-/* IMAGEKIT CONFIGURATION */
+   /* IMAGEKIT CONFIGURATION */
 
 const imageKitConfig = {
   publicKey: "public_j+oNBQd/AheV/7YTvVt9fPdHJwU=",
   urlEndpoint: "https://ik.imagekit.io/cr6vmyihk"
-  privatekey : "private_H0B7j7zpnpNhACH3UPnAOI8Sosk="
+  privatekey : "private_7pkXVB4jvhyVcqJpd4z88LqZitw="
 };
 
-/* ============================================================
-   UTIL
-   ============================================================ */
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-function toast(msg, type="info", ms=3800){
-  const el = document.createElement("div");
-  el.className = "toast " + type;
-  el.textContent = msg;
+/* UTILITIES */
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function toast(msg,type="info",ms=3800){
+  const el=document.createElement("div");
+  el.className="toast "+type;
+  el.textContent=msg;
   $("toasts").appendChild(el);
+
   setTimeout(()=>{
-    el.style.transition=".3s"; el.style.opacity="0"; el.style.transform="translateX(30px)";
-    setTimeout(()=>el.remove(), 320);
-  }, ms);
+    el.style.transition=".3s";
+    el.style.opacity="0";
+    el.style.transform="translateX(30px)";
+    setTimeout(()=>el.remove(),320);
+  },ms);
 }
 
 function fmtDate(ts){
-  if(!ts) return "";
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
-  return d.toLocaleDateString("hi-IN",{year:"numeric",month:"short",day:"numeric"});
-}
-
-/* ============================================================
-   THEME
-   ============================================================ */
-const THEME_KEY = "ff-theme";
-function applyTheme(t){
-  document.documentElement.setAttribute("data-theme", t);
-  $("themeToggle").textContent = t === "dark" ? "☀️" : "🌙";
-  localStorage.setItem(THEME_KEY, t);
-}
-(function initTheme(){
-  const saved = localStorage.getItem(THEME_KEY);
-  const pref = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light");
-  applyTheme(pref);
-})();
-$("themeToggle").addEventListener("click", ()=>{
-  const cur = document.documentElement.getAttribute("data-theme");
-  applyTheme(cur === "dark" ? "light" : "dark");
-});
-
-/* ============================================================
-   STATE
-   ============================================================ */
-let currentUser      = null;
-let userLikes        = new Set();   // set of postIds the current user liked
-let allPosts         = [];          // published posts from Firestore
-let searchTerm       = "";
-let unsubPosts       = null;
-let unsubMyLikes     = null;
-let authReady        = false;
-
-/* ============================================================
-   AUTH — anonymous sign-in so we can attribute likes
-   ============================================================ */
-function waitAuthReady(){
-  return new Promise(res => {
-    const unsub = auth.onAuthStateChanged(u => { unsub(); res(u); });
+  if(!ts)return "";
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  return d.toLocaleDateString("hi-IN",{
+    year:"numeric",month:"short",day:"numeric"
   });
 }
+
+/* THEME */
+const THEME_KEY="ff-theme";
+
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("themeToggle").textContent=t==="dark"?"☀️":"🌙";
+  localStorage.setItem(THEME_KEY,t);
+}
+
+(function initTheme(){
+  const saved=localStorage.getItem(THEME_KEY);
+  const pref=saved||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  applyTheme(pref);
+})();
+
+$("themeToggle").addEventListener("click",()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  applyTheme(cur==="dark"?"light":"dark");
+});
+
+/* STATE */
+let currentUser=null;
+let userLikes=new Set();
+let allPosts=[];
+let searchTerm="";
+let unsubPosts=null;
+let unsubMyLikes=null;
+let authReady=false;
+
+/* AUTH */
+function waitAuthReady(){
+  return new Promise(res=>{
+    const unsub=auth.onAuthStateChanged(u=>{
+      unsub();
+      res(u);
+    });
+  });
+}
+
 async function ensureSignedIn(){
   await waitAuthReady();
-  if (auth.currentUser) { currentUser = auth.currentUser; return currentUser; }
+
+  if(auth.currentUser){
+    currentUser=auth.currentUser;
+    return currentUser;
+  }
+
   try{
-    const cred = await auth.signInAnonymously();
-    currentUser = cred.user;
+    const cred=await auth.signInAnonymously();
+    currentUser=cred.user;
     return currentUser;
   }catch(e){
-    console.error("Anon sign-in failed:", e);
-    toast("साइन-इन विफल / Sign-in failed: " + e.message, "err", 6000);
+    console.error("Anonymous sign-in failed:",e);
+    toast("साइन-इन विफल: "+e.message,"err",6000);
     throw e;
   }
 }
 
-/* ============================================================
-   RENDER
-   ============================================================ */
-function skeletonsHTML(n=6){
-  let s = "";
-  for(let i=0;i<n;i++){
-    s += `<div class="skeleton">
-      <div class="sk-img"></div>
-      <div class="sk-body">
-        <div class="sk-line w70"></div>
-        <div class="sk-line w90"></div>
-        <div class="sk-line w50"></div>
-      </div>
-    </div>`;
-  }
-  return s;
-}
-function showSkeletons(){ $("postsGrid").innerHTML = skeletonsHTML(6); }
-
+/* EMPTY AND ERROR STATES */
 function showEmpty(){
-  $("postsGrid").innerHTML = `
+  $("postsGrid").innerHTML=`
     <div class="empty-state">
       <div class="emoji">📖</div>
       <h3>अभी कोई पोस्ट प्रकाशित नहीं है</h3>
       <p>No posts have been published yet. Please check back later.</p>
     </div>`;
 }
+
 function showError(msg){
-  $("postsGrid").innerHTML = `
+  $("postsGrid").innerHTML=`
     <div class="error-state">
       <div class="emoji">⚠️</div>
       <h3>डेटा लोड नहीं हो सका</h3>
@@ -486,230 +468,281 @@ function showError(msg){
     </div>`;
 }
 
+/* SORT POSTS */
 function filteredAndSorted(){
-  const q = searchTerm.trim().toLowerCase();
-  let list = allPosts;
-  if (q){
-    list = list.filter(p =>
-      (p.title||"").toLowerCase().includes(q) ||
-      (p.description||"").toLowerCase().includes(q) ||
+  const q=searchTerm.trim().toLowerCase();
+  let list=allPosts;
+
+  if(q){
+    list=list.filter(p=>
+      (p.title||"").toLowerCase().includes(q)||
+      (p.description||"").toLowerCase().includes(q)||
       (p.jeevanParichay||"").toLowerCase().includes(q)
     );
   }
-  // Sort: likesCount DESC, then createdAt DESC as tiebreaker
+
   return [...list].sort((a,b)=>{
-    const la = Number(a.likesCount)||0;
-    const lb = Number(b.likesCount)||0;
-    if (lb !== la) return lb - la;
-    const ta = a.createdAt?.toMillis?.() ?? 0;
-    const tb = b.createdAt?.toMillis?.() ?? 0;
-    return tb - ta;
+    const la=Number(a.likesCount)||0;
+    const lb=Number(b.likesCount)||0;
+
+    if(lb!==la)return lb-la;
+
+    const ta=a.createdAt?.toMillis?.()??0;
+    const tb=b.createdAt?.toMillis?.()??0;
+
+    return tb-ta;
   });
 }
 
-function postCardHTML(p, index){
-  const likes = Number(p.likesCount)||0;
-  const liked = userLikes.has(p.id);
-  const rankClass = index===0 ? "rank-1" : index===1 ? "rank-2" : index===2 ? "rank-3" : "";
-  const rankBadge = index===0 ? `<div class="rank">🏆 Most Liked</div>`
-                   : index===1 ? `<div class="rank">🥈 #2</div>`
-                   : index===2 ? `<div class="rank">🥉 #3</div>` : "";
-  const img = p.imageUrl
+/* POST CARD */
+function postCardHTML(p,index){
+  const likes=Number(p.likesCount)||0;
+  const liked=userLikes.has(p.id);
+
+  const rankClass=index===0?"rank-1":index===1?"rank-2":index===2?"rank-3":"";
+
+  const rankBadge=index===0?`<div class="rank">🏆 Most Liked</div>`
+    :index===1?`<div class="rank">🥈 #2</div>`
+    :index===2?`<div class="rank">🥉 #3</div>`:"";
+
+  const img=p.imageUrl
     ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"
          onerror="this.parentElement.innerHTML='<div class=&quot;no-img&quot;>Image unavailable</div>'"/>`
     : `<div class="no-img">No image</div>`;
 
-  const consentOk = p.religionConsent === true || p.casteConsent === true || true;
-  const tags = [];
-  if (p.religion && p.religion.trim()) tags.push(`<span class="tag">धर्म <b>${esc(p.religion)}</b></span>`);
-  if (p.caste && p.caste.trim())       tags.push(`<span class="tag">जाति <b>${esc(p.caste)}</b></span>`);
+  const tags=[];
+
+  if(p.religionConsent===true && p.religion && p.religion.trim()){
+    tags.push(`<span class="tag">धर्म <b>${esc(p.religion)}</b></span>`);
+  }
+
+  if(p.casteConsent===true && p.caste && p.caste.trim()){
+    tags.push(`<span class="tag">जाति <b>${esc(p.caste)}</b></span>`);
+  }
 
   return `
   <article class="post-card ${rankClass}" data-id="${esc(p.id)}">
     ${rankBadge}
+
     <div class="post-img-wrap">${img}</div>
+
     <div class="post-body">
       <h2 class="post-title">${esc(p.title||"Untitled")}</h2>
-      ${p.description ? `<p class="post-desc" data-role="desc">${esc(p.description)}</p>` : ""}
-      ${p.jeevanParichay ? `
+
+      ${p.description?`
+        <p class="post-desc" data-role="desc">${esc(p.description)}</p>
+      `:""}
+
+      ${p.jeevanParichay?`
         <div class="post-parichay-wrap">
           <div class="post-parichay-label">जीवन परिचय</div>
           <p class="post-parichay" data-role="parichay">${esc(p.jeevanParichay)}</p>
           <button class="readmore" data-role="readmore">Read More ▾</button>
-        </div>` : ""}
-      ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
+        </div>
+      `:""}
+
+      ${tags.length?`<div class="tags">${tags.join("")}</div>`:""}
+
       <div class="post-footer">
-        <button class="like-btn ${liked?"liked":""}" data-role="like" data-id="${esc(p.id)}">
+        <button class="like-btn ${liked?"liked":""}"
+          data-role="like" data-id="${esc(p.id)}">
           <span class="heart">${liked?"❤️":"🤍"}</span>
           <span data-role="likecount">${likes}</span>
         </button>
+
         <span class="post-date">${fmtDate(p.createdAt)}</span>
       </div>
     </div>
   </article>`;
 }
 
+/* RENDER */
 function render(){
-  const grid = $("postsGrid");
-  if (!authReady){ return; }
+  const grid=$("postsGrid");
 
-  if (!allPosts.length){ showEmpty(); $("countText").textContent = "0 posts"; return; }
+  if(!authReady)return;
 
-  const list = filteredAndSorted();
-  if (!list.length){
-    grid.innerHTML = `
-      <div class="empty-state">
-        <div class="emoji">🔎</div>
-        <h3>कोई परिणाम नहीं मिला</h3>
-        <p>No posts matched your search “${esc(searchTerm)}”.</p>
-      </div>`;
-    $("countText").innerHTML = `0 results`;
+  if(!allPosts.length){
+    showEmpty();
+    $("countText").textContent="0 posts";
     return;
   }
 
-  grid.innerHTML = list.map((p,i)=>postCardHTML(p,i)).join("");
-  $("countText").innerHTML = `<b>${list.length}</b> post${list.length>1?"s":""}` +
-    (searchTerm ? ` for “${esc(searchTerm)}”` : " · सर्वाधिक पसंदीदा पहले");
+  const list=filteredAndSorted();
+
+  if(!list.length){
+    grid.innerHTML=`
+      <div class="empty-state">
+        <div class="emoji">🔎</div>
+        <h3>कोई परिणाम नहीं मिला</h3>
+        <p>No posts matched your search "${esc(searchTerm)}".</p>
+      </div>`;
+    $("countText").innerHTML="0 results";
+    return;
+  }
+
+  grid.innerHTML=list.map((p,i)=>postCardHTML(p,i)).join("");
+
+  $("countText").innerHTML=`<b>${list.length}</b> post${list.length>1?"s":""}`+
+    (searchTerm?` for "${esc(searchTerm)}"`:" · सर्वाधिक पसंदीदा पहले");
 
   bindCardEvents();
 }
 
+/* CARD EVENTS */
 function bindCardEvents(){
   document.querySelectorAll('[data-role="readmore"]').forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const card = btn.closest(".post-card");
-      const parichay = card.querySelector('[data-role="parichay"]');
-      const desc = card.querySelector('[data-role="desc"]');
-      const expanded = parichay.classList.toggle("expanded");
-      if (desc) desc.classList.toggle("expanded", expanded);
-      btn.textContent = expanded ? "Show Less ▴" : "Read More ▾";
+    btn.addEventListener("click",()=>{
+      const card=btn.closest(".post-card");
+      const parichay=card.querySelector('[data-role="parichay"]');
+      const desc=card.querySelector('[data-role="desc"]');
+
+      const expanded=parichay.classList.toggle("expanded");
+
+      if(desc)desc.classList.toggle("expanded",expanded);
+
+      btn.textContent=expanded?"Show Less ▴":"Read More ▾";
     });
   });
 
   document.querySelectorAll('[data-role="like"]').forEach(btn=>{
-    btn.addEventListener("click", ()=> toggleLike(btn.dataset.id, btn));
+    btn.addEventListener("click",()=>{
+      toggleLike(btn.dataset.id,btn);
+    });
   });
 }
 
-/* ============================================================
-   REAL-TIME POSTS LISTENER  (only published)
-   ============================================================ */
+/* REAL-TIME POSTS */
 function startPostsListener(){
-  if (unsubPosts) unsubPosts();
-  showSkeletons();
-  unsubPosts = db.collection("posts")
+  if(unsubPosts)unsubPosts();
+
+  unsubPosts=db.collection("posts")
     .where("status","==","published")
-    .onSnapshot(snap => {
-      allPosts = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-      authReady = true;
+    .onSnapshot(snap=>{
+      allPosts=snap.docs.map(d=>({
+        id:d.id,
+        ...d.data()
+      }));
+
+      authReady=true;
       render();
-    }, err => {
-      console.error("posts listener:", err);
-      authReady = true;
+
+    },err=>{
+      console.error("Posts listener:",err);
+      authReady=true;
       showError(err.message);
     });
 }
 
-/* ============================================================
-   MY LIKES LISTENER
-   ============================================================ */
+/* MY LIKES */
 function startMyLikesListener(uid){
-  if (unsubMyLikes) unsubMyLikes();
-  unsubMyLikes = db.collection("likes")
+  if(unsubMyLikes)unsubMyLikes();
+
+  unsubMyLikes=db.collection("likes")
     .where("userId","==",uid)
     .onSnapshot(snap=>{
-      userLikes = new Set(snap.docs.map(d => d.data().postId));
+      userLikes=new Set(
+        snap.docs.map(d=>d.data().postId)
+      );
       render();
-    }, err => console.error("my likes listener:", err));
+
+    },err=>{
+      console.error("My likes listener:",err);
+    });
 }
 
-/* ============================================================
-   LIKE / UNLIKE
-   ============================================================ */
-async function toggleLike(postId, btn){
-  if (!postId) return;
-  const uid = auth.currentUser?.uid;
-  if (!uid){ toast("कृपया प्रतीक्षा करें…","info"); return; }
+/* LIKE / UNLIKE */
+async function toggleLike(postId,btn){
+  if(!postId)return;
 
-  // deterministic like doc id → guarantees 1 like per user per post
-  const likeRef = db.collection("likes").doc(`${postId}_${uid}`);
-  const postRef = db.collection("posts").doc(postId);
+  const uid=auth.currentUser?.uid;
 
-  btn.disabled = true;
+  if(!uid){
+    toast("कृपया प्रतीक्षा करें…","info");
+    return;
+  }
+
+  const likeRef=db.collection("likes").doc(`${postId}_${uid}`);
+  const postRef=db.collection("posts").doc(postId);
+
+  btn.disabled=true;
+
   try{
-    const likeSnap = await likeRef.get();
-    if (likeSnap.exists){
-      // UNLIKE
+    const likeSnap=await likeRef.get();
+
+    if(likeSnap.exists){
       await likeRef.delete();
-      await postRef.update({ likesCount: firebase.firestore.FieldValue.increment(-1) });
-      toast("पसंद हटाया गया / Like removed","info",2200);
-    } else {
-      // LIKE
+
+      await postRef.update({
+        likesCount:firebase.firestore.FieldValue.increment(-1)
+      });
+
+      toast("Like removed","info",2200);
+
+    }else{
       await likeRef.set({
         postId,
-        userId: uid,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        userId:uid,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
       });
-      await postRef.update({ likesCount: firebase.firestore.FieldValue.increment(1) });
-      toast("❤️ धन्यवाद / Thank you for liking","ok",2200);
+
+      await postRef.update({
+        likesCount:firebase.firestore.FieldValue.increment(1)
+      });
+
+      toast("❤️ Thank you for liking","ok",2200);
     }
-    // The listeners will update UI automatically
-  } catch(e){
-    console.error("like toggle:", e);
-    toast("कार्रवाई विफल / Action failed: " + e.message,"err",5000);
-  } finally {
-    btn.disabled = false;
+
+  }catch(e){
+    console.error("Like toggle:",e);
+    toast("Action failed: "+e.message,"err",5000);
+
+  }finally{
+    btn.disabled=false;
   }
 }
 
-/* ============================================================
-   SEARCH
-   ============================================================ */
-const searchInput = $("searchInput");
-const searchWrap  = $("searchWrap");
+/* SEARCH */
+const searchInput=$("searchInput");
+const searchWrap=$("searchWrap");
 let searchTimer;
-searchInput.addEventListener("input", ()=>{
-  const v = searchInput.value;
-  searchWrap.classList.toggle("has-value", v.length > 0);
+
+searchInput.addEventListener("input",()=>{
+  const v=searchInput.value;
+
+  searchWrap.classList.toggle("has-value",v.length>0);
+
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(()=>{
-    searchTerm = v;
+
+  searchTimer=setTimeout(()=>{
+    searchTerm=v;
     render();
-  }, 180);
+  },180);
 });
-$("searchClear").addEventListener("click", ()=>{
-  searchInput.value = "";
-  searchTerm = "";
+
+$("searchClear").addEventListener("click",()=>{
+  searchInput.value="";
+  searchTerm="";
   searchWrap.classList.remove("has-value");
   render();
   searchInput.focus();
 });
 
-/* ============================================================
-   BOOT
-   ============================================================ */
+/* START APP - NO LOADING UI */
 (async function boot(){
-  showSkeletons();
   try{
     await ensureSignedIn();
+
     startMyLikesListener(currentUser.uid);
     startPostsListener();
-    // Hide boot loader once the first snapshot settles
-    const check = setInterval(()=>{
-      if (authReady){
-        clearInterval(check);
-        $("bootLoader").classList.add("hide");
-        setTimeout(()=>$("bootLoader").remove(), 500);
-      }
-    }, 120);
-    // safety timeout
-    setTimeout(()=>{ if (!authReady){ authReady=true; render(); $("bootLoader").classList.add("hide"); } }, 8000);
+
   }catch(e){
-    authReady = true;
-    showError("Firebase authentication failed. Check your configuration and Firestore rules.");
-    $("bootLoader").classList.add("hide");
+    console.error("App startup failed:",e);
+    authReady=true;
+    showError("Firebase authentication failed. Check your configuration and Firebase settings.");
   }
 })();
 </script>
+
 </body>
 </html>
